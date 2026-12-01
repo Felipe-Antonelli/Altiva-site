@@ -42,7 +42,8 @@ Fontes (Google Fonts): [Inter Tight](https://fonts.google.com/specimen/Inter+Tig
 | `assets/logo-original.png`        | Logo original (creme sobre fundo vinho)     |
 | `assets/altiva-mark-cotton.png`   | Símbolo creme, fundo transparente (topo, rodapé, abertura) |
 | `assets/altiva-mark-cherry.png`   | Símbolo vermelho, fundo transparente (ícone da aba) |
-| `assets/altiva-mark-noir.png`     | Símbolo preto, fundo transparente (marca d'água) |
+
+A marca d'água preta da seção de crenças usa o símbolo creme como máscara CSS, pintado com Noir Black.
 
 As versões transparentes foram geradas a partir da logo original, que tem 373 px. Para telas grandes, o ideal é substituir por um arquivo vetorial (SVG) da marca.
 

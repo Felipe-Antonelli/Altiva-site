@@ -275,7 +275,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .section--cherry { overflow: hidden; }
 .section--cherry::after {
   content: ""; position: absolute; right: -6%; bottom: -14%; width: min(52vw, 640px); aspect-ratio: 210 / 201;
-  background: url("assets/altiva-mark-noir.png") center / contain no-repeat;
+  background: var(--noir);
+  -webkit-mask: url("assets/altiva-mark-cotton.png") center / contain no-repeat;
+  mask: url("assets/altiva-mark-cotton.png") center / contain no-repeat;
   opacity: .14; pointer-events: none;
 }
 .beliefs { position: relative; z-index: 1; }

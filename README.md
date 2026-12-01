@@ -85,4 +85,4 @@ Código no GitHub: [Felipe-Antonelli/Altiva-site](https://github.com/Felipe-Anto
 - [ ] **Contatos extras:** e-mail, Instagram e LinkedIn no rodapé
 - [ ] **Domínio próprio** apontando para a Vercel
 - [x] **Repositório no GitHub**
-- [ ] **Ligar o repositório à Vercel** (botão *Connect Git* no projeto `altiva-site`)
+- [x] **Repositório ligado à Vercel** (publica a cada push na `main`)

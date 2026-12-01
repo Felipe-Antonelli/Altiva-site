@@ -37,15 +37,13 @@ Fontes (Google Fonts): [Inter Tight](https://fonts.google.com/specimen/Inter+Tig
 
 ## Logo
 
-| Arquivo                           | Uso                                         |
-|-----------------------------------|---------------------------------------------|
-| `assets/logo-original.png`        | Logo original (creme sobre fundo vinho)     |
-| `assets/altiva-mark-cotton.png`   | Símbolo creme, fundo transparente (topo, rodapé, abertura) |
-| `assets/altiva-mark-cherry.png`   | Símbolo vermelho, fundo transparente (ícone da aba) |
+| Arquivo                         | Uso                                                  |
+|---------------------------------|------------------------------------------------------|
+| `assets/logo-original.png`      | Logo original (creme sobre fundo vinho)              |
+| `assets/altiva-mark.svg`        | Símbolo creme em SVG (topo, abertura, rodapé)        |
+| `assets/altiva-mark-cherry.svg` | Símbolo vermelho em SVG (ícone da aba)               |
 
-A marca d'água preta da seção de crenças usa o símbolo creme como máscara CSS, pintado com Noir Black.
-
-As versões transparentes foram geradas a partir da logo original, que tem 373 px. Para telas grandes, o ideal é substituir por um arquivo vetorial (SVG) da marca.
+Os SVGs foram vetorizados a partir da logo original e ficam nítidos em qualquer tamanho. Eles reproduzem a silhueta do símbolo, sem as dobras sombreadas da fita. A marca d'água da seção de crenças usa o mesmo SVG como máscara CSS, pintado com Noir Black.
 
 ## Estrutura
 
@@ -77,9 +75,13 @@ O formulário não envia e-mail: ele monta uma mensagem com nome, empresa, segme
 
 Hospedado na [Vercel](https://vercel.com) como site estático (projeto `altiva-site`).
 
+🔗 **Site no ar:** https://altiva-site-delta.vercel.app
+
+Por enquanto a publicação é feita enviando os arquivos direto para a Vercel; ainda não há repositório no GitHub ligado ao projeto.
+
 ## Pendências
 
-- [ ] **Logo vetorial (SVG)** para substituir os PNGs
+- [ ] **Logo vetorial oficial** (se o designer tiver o arquivo com as dobras da fita)
 - [ ] **Contatos extras:** e-mail, Instagram e LinkedIn no rodapé
 - [ ] **Domínio próprio** apontando para a Vercel
 - [ ] **Repositório no GitHub** ligado à Vercel, para publicar a cada push

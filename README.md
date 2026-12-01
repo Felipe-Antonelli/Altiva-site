@@ -77,11 +77,12 @@ Hospedado na [Vercel](https://vercel.com) como site estático (projeto `altiva-s
 
 🔗 **Site no ar:** https://altiva-site-delta.vercel.app
 
-Por enquanto a publicação é feita enviando os arquivos direto para a Vercel; ainda não há repositório no GitHub ligado ao projeto.
+Código no GitHub: [Felipe-Antonelli/Altiva-site](https://github.com/Felipe-Antonelli/Altiva-site). Com o repositório ligado ao projeto na Vercel, cada push na `main` publica o site automaticamente.
 
 ## Pendências
 
 - [ ] **Logo vetorial oficial** (se o designer tiver o arquivo com as dobras da fita)
 - [ ] **Contatos extras:** e-mail, Instagram e LinkedIn no rodapé
 - [ ] **Domínio próprio** apontando para a Vercel
-- [ ] **Repositório no GitHub** ligado à Vercel, para publicar a cada push
+- [x] **Repositório no GitHub**
+- [ ] **Ligar o repositório à Vercel** (botão *Connect Git* no projeto `altiva-site`)

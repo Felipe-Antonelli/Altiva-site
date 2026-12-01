@@ -98,6 +98,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
   color: var(--cherry);
 }
+.label { display: flex; align-items: center; gap: 12px; }
+.label::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor;
+}
 .section--dark .label { color: #C4473F; }
 .label--light { color: rgba(237, 235, 221, .7) !important; }
 .display {

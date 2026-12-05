@@ -10,6 +10,7 @@ Página única com visual escuro, tipografia grande e as cores da marca, pensada
 
 Seções, na ordem:
 
+0. **Abertura animada:** ícones que se juntam e formam a logo sobre um fundo de tecido vermelho (cerca de 4 s). Sai em cortina e o título do topo entra palavra por palavra. Dá para pular pelo botão no canto ou com Esc
 1. **Abertura (hero):** chamada principal, logo ao fundo e botões para o diagnóstico
 2. **Faixa animada** com as frentes de atuação
 3. **Quem somos:** história, fundação (07.08.2026), 3 sócios fundadores e base em Campo Mourão
@@ -52,6 +53,7 @@ Os SVGs foram vetorizados a partir da logo original e ficam nítidos em qualquer
 ├── styles.css   # visual, cores e responsividade
 ├── script.js    # menu, animações de entrada e formulário → WhatsApp
 ├── assets/      # logos
+├── altiva-abertura/  # animação de abertura (iframe sobre o site)
 └── README.md
 ```
 
@@ -66,6 +68,16 @@ python3 -m http.server 5600
 ```
 
 Depois abra http://localhost:5600 no navegador.
+
+## Abertura animada
+
+Fica em `altiva-abertura/`:
+
+- `altiva-iridescence.html`: a animação (WebGL + SVG), sem alterações
+- `iniciar.js`: coloca a animação numa camada por cima do site, espera ela e a página terminarem de carregar e então tira a camada. Há um limite de 12 s para nunca travar o acesso
+- `incorporar.css`: a camada e a saída em cortina
+
+Quando a abertura termina, o `iniciar.js` dispara o evento `altiva:abertura-fim`, e o `script.js` usa esse evento para começar a entrada do topo. Quem usa "reduzir movimento" no sistema não vê a abertura.
 
 ## Formulário de contato
 

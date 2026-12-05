@@ -341,10 +341,30 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- Animação de entrada ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Entrada do topo, depois da abertura animada */
+.hero__title .w {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding-bottom: .1em; margin-bottom: -.1em;
+}
+.hero__title .w > span {
+  display: inline-block; transform: translateY(110%);
+  transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+}
+.site-in .hero__title .w > span { transform: none; }
+.js .nav { transform: translateY(-100%); opacity: 0; transition: transform .9s var(--ease) .5s, opacity .9s var(--ease) .5s, background .4s var(--ease), border-color .4s var(--ease); }
+.js.site-in .nav { transform: none; opacity: 1; }
+.js .hero__mark { opacity: 0; transform: translateY(-58%) scale(.8) rotate(-8deg); transition: opacity 1.8s var(--ease) .2s, transform 1.8s var(--ease) .2s; }
+.js.site-in .hero__mark { opacity: .1; transform: translateY(-58%); }
+.js .hero__meta { opacity: 0; transition: opacity 1s var(--ease) 1.1s; }
+.js.site-in .hero__meta { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .hero__title .w > span, .js .nav, .js .hero__mark, .js .hero__meta { opacity: initial; transform: none; }
+  .js .hero__mark { opacity: .1; transform: translateY(-58%); }
 }
 
 /* ---------- Responsivo ---------- */

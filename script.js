@@ -25,8 +25,52 @@ document.querySelectorAll('#menu a').forEach((a) =>
   })
 );
 
-// Animação de entrada
-const items = document.querySelectorAll('.reveal');
+// Entrada do topo: título palavra por palavra, logo e navegação.
+// Espera a abertura animada terminar (quando ela existe).
+const heroTitle = document.querySelector('.hero__title');
+let wordIndex = 0;
+const splitWords = (node) => {
+  [...node.childNodes].forEach((child) => {
+    if (child.nodeType === Node.ELEMENT_NODE) return splitWords(child);
+    if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) return;
+    const frag = document.createDocumentFragment();
+    child.textContent.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) return frag.append(' ');
+      const w = document.createElement('span');
+      w.className = 'w';
+      const inner = document.createElement('span');
+      inner.textContent = part;
+      inner.style.transitionDelay = `${180 + wordIndex++ * 55}ms`;
+      w.append(inner);
+      frag.append(w);
+    });
+    child.replaceWith(frag);
+  });
+};
+heroTitle.setAttribute('aria-label', heroTitle.textContent.replace(/\s+/g, ' ').trim());
+splitWords(heroTitle);
+heroTitle.classList.remove('reveal');
+
+let heroStarted = false;
+const startHero = () => {
+  if (heroStarted) return;
+  heroStarted = true;
+  document.documentElement.classList.add('site-in');
+  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${[0, 650, 800][i] ?? 900}ms`;
+    el.classList.add('is-visible');
+  });
+};
+if (document.querySelector('.altiva-loader-final')) {
+  document.addEventListener('altiva:abertura-fim', () => setTimeout(startHero, 220), { once: true });
+  setTimeout(startHero, 14000); // segurança
+} else {
+  requestAnimationFrame(startHero);
+}
+
+// Animação de entrada das demais seções
+const items = document.querySelectorAll('.reveal:not(.hero .reveal)');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(
     (entries) => {

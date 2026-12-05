@@ -1,0 +1,857 @@
+<!doctype html>
+<!--
+React Bits Iridescence, adapted for this page.
+Copyright (c) 2026 David Haz
+MIT + Commons Clause License Condition v1.0
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, and distribute the Software as part of
+an application, website, or product, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+Commons Clause: You may use this Software, including for any commercial
+purpose, so long as you do not sell, sublicense, or redistribute the
+components themselves, whether alone, in a bundle, or as a ported version.
+Full license: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#240506">
+<title>ALTIVA</title>
+<style>
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #1b1717;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 44%, #a32926 0%, #810100 24%, #570405 57%, #190f10 115%);
+}
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.liquid.is-rendered {
+  opacity: 1;
+  transition: opacity .45s ease;
+}
+
+.intro::before, .intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro::before {
+  background: radial-gradient(ellipse at 50% 44%, transparent 10%, #29020358 88%);
+}
+
+.intro::after {
+  opacity: .12;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.composition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1100px;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(63vw, 54svh, 470px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.pose {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.glow {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffc2a347, #ff9c7923 37%, transparent 70%);
+}
+
+.halo {
+  position: absolute;
+  inset: 1%;
+  border: 1px solid #ffdecb4a;
+  border-radius: 50%;
+  transform: rotateX(67deg) rotateZ(20deg) scale(1.1);
+  opacity: .36;
+}
+
+.halo::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1px solid #f4ded440;
+  border-radius: 50%;
+}
+
+.icons {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  border: 1px solid #fff5e7a6;
+  background: linear-gradient(135deg, #fff8ed52 0%, #ffdfd026 29%, #7d141a59 69%, #fff8e02b 100%);
+  box-shadow: inset 0 1px 2px #fff8edee, inset 0 -10px 24px #31000655, 0 18px 38px #20000266, 0 0 24px #ffb6a920;
+  opacity: 0;
+}
+
+.icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #fff7e969, #fff7e91a 17%, transparent 45%);
+  pointer-events: none;
+}
+
+.icon svg {
+  position: relative;
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: #fff6e5;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px #28000073);
+}
+
+.flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, #fff4d7, #ffd5ae 18%, #ff8a7252 46%, transparent 70%);
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  inset: 16%;
+  transform-origin: center;
+  filter: drop-shadow(0 16px 18px #24000399) drop-shadow(0 0 22px #ffb9a536);
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mark-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mark-sheen {
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.word {
+  position: absolute;
+  left: 50%;
+  top: 75%;
+  transform: translate(-50%, 0);
+  color: #edebdd;
+  font-weight: 700;
+  font-size: clamp(20px, 2.7vw, 34px);
+  letter-spacing: .50em;
+  text-indent: .50em;
+  text-shadow: 0 5px 30px #210001aa;
+}
+
+.replay {
+  position: absolute;
+  z-index: 3;
+  right: max(clamp(18px, 3vw, 42px), env(safe-area-inset-right));
+  bottom: max(clamp(18px, 3vw, 38px), env(safe-area-inset-bottom));
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #edebdd66;
+  border-radius: 50%;
+  background: #2d0d11a6;
+  color: #edebdd;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.replay:hover {
+  background: #ffffff35;
+}
+
+.replay:active {
+  transform: scale(.95);
+}
+
+.replay:focus-visible {
+  outline: 2px solid #edebdd;
+  outline-offset: 4px;
+}
+
+.replay[hidden], .control-skip,
+.intro[data-phase="playing"] .control-replay {
+  display: none;
+}
+
+.intro[data-phase="playing"] .control-skip {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .core { width: min(75vw, 48svh, 470px); }
+  .word { top: 73%; font-size: clamp(21px, 6vw, 32px); }
+}
+
+@media (max-height: 460px) {
+  .core { width: min(60vw, 60svh, 330px); top: 44%; }
+  .word { top: 75%; font-size: clamp(17px, 5svh, 25px); }
+  .replay { right: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon, .flash, .mark-sheen, .replay { display: none !important; }
+  .mark, .mark-part, .pose { opacity: 1 !important; transform: none !important; }
+  .word { opacity: 1 !important; transform: translate(-50%, 0) !important; }
+  .halo { opacity: .36 !important; transform: rotateX(67deg) rotateZ(20deg) scale(1.1) !important; }
+  .liquid.is-rendered { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="intro" aria-label="Abertura ALTIVA">
+  <canvas class="liquid" aria-hidden="true"></canvas>
+  <div class="composition">
+    <div class="core">
+      <div class="pose">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="icons" aria-hidden="true">
+          <div class="icon"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="14" width="68" height="49" rx="7"/><path d="M10 54h68M32 76h24M44 63v13M28 28l-9 8 9 8M59 28l9 8-9 8M49 24l-8 25"/><circle cx="76" cy="67" r="10"/><path d="M76 53v4m0 20v4m-14-14h4m20 0h4"/></svg></div>
+          <div class="icon"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="38" cy="30" r="13"/><path d="M15 76c1-17 10-26 23-26s22 9 23 26M31 52l7 9 7-9M38 61l-4 13 4 6 4-6-4-13M58 14h27v23H73l-8 7v-7h-7zM64 22h15M64 29h11"/></svg></div>
+          <div class="icon"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M49 44l23-11v35L49 58H31V44h18zM36 59l5 17M78 39l7-4M79 50h8M78 61l7 4M11 58l14-9M11 58l14 13M11 58v17l14 8 14-8M25 71v12"/><path d="M25 49l14 7-14 15"/></svg></div>
+          <div class="icon"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M13 14v63h68M23 75V56h11v19M43 75V44h11v31M63 75V29h11v46M19 44l18-12 16 7 22-20"/><circle cx="19" cy="44" r="3"/><circle cx="37" cy="32" r="3"/><circle cx="53" cy="39" r="3"/><circle cx="75" cy="19" r="3"/></svg></div>
+        </div>
+        <div class="flash" aria-hidden="true"></div>
+        <div class="mark" role="img" aria-label="Símbolo ALTIVA">
+          <svg viewBox="70 80 220 212" aria-hidden="true">
+            <defs>
+              <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf3"/><stop offset=".53" stop-color="#e8e1ce"/><stop offset="1" stop-color="#bcae98"/></linearGradient>
+            <linearGradient id="lower" x1=".1" y1="1" x2=".9" y2="0"><stop stop-color="#fffbed"/><stop offset=".55" stop-color="#ded5c2"/><stop offset="1" stop-color="#a69b87"/></linearGradient>
+            <linearGradient id="right" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#fffdf5"/><stop offset=".52" stop-color="#f0eadb"/><stop offset="1" stop-color="#b7aa92"/></linearGradient>
+              <path id="altiva-piece-1" d="M143 102 C151 93 161 95 176 117 L128 226 C119 244 108 259 114 274 C106 272 91 261 85 252 C79 244 79 234 84 224 Z"/>
+            <path id="altiva-piece-2" d="M113 269 C112 257 117 245 126 235 L163 206 C173 197 183 196 192 203 L252 249 C245 253 225 255 214 257 L183 244 L142 276 C131 284 118 278 113 269 Z"/>
+            <path id="altiva-piece-3" d="M143 102 C150 94 158 91 175 91 L191 91 C205 91 214 98 219 110 L275 232 C282 248 277 256 266 264 L247 276 C238 282 229 281 220 274 L183 245 C193 236 198 232 209 228 C214 226 219 225 222 227 L177 119 C169 104 157 96 143 102 Z"/>
+              <clipPath id="altiva-sheen-clip"><use href="#altiva-piece-1"/><use href="#altiva-piece-2"/><use href="#altiva-piece-3"/></clipPath>
+              <linearGradient id="altiva-sheen" x2="1" y2="0">
+                <stop stop-color="#fff5d5" stop-opacity="0"/>
+                <stop offset=".52" stop-color="#fff5d5" stop-opacity=".78"/>
+                <stop offset="1" stop-color="#fff5d5" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <use class="mark-part" href="#altiva-piece-1" fill="url(#left)" stroke="#fff9e8" stroke-opacity=".6" stroke-width=".8"/>
+          <use class="mark-part" href="#altiva-piece-2" fill="url(#lower)" stroke="#fff9e8" stroke-opacity=".45" stroke-width=".8"/>
+          <use class="mark-part" href="#altiva-piece-3" fill="url(#right)" stroke="#fff9e8" stroke-opacity=".58" stroke-width=".8"/>
+            <g class="mark-sheen" clip-path="url(#altiva-sheen-clip)">
+              <g transform="skewX(-19)"><rect x="90" y="75" width="62" height="216" fill="url(#altiva-sheen)"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="word">ALTIVA</div>
+  </div>
+  <button class="replay" type="button" aria-label="Rever abertura" title="Rever abertura" hidden>
+    <svg class="control-replay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.4-5.7L20 8"/><path d="M20 3v5h-5"/></svg>
+    <svg class="control-skip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 7 6-7 6M17 6v12"/></svg>
+  </button>
+</main>
+<script>
+(() => {
+  'use strict';
+/*
+ * The wave equation is adapted from React Bits Iridescence by David Haz.
+ * Copyright (c) 2026 David Haz. MIT + Commons Clause.
+ * Source and license: https://github.com/DavidHDev/react-bits
+ */
+function createLiquid(canvas, onAvailabilityChange) {
+  let gl;
+  try {
+    gl = canvas.getContext('webgl', {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      powerPreference: 'low-power'
+    });
+  } catch {
+    return null;
+  }
+  if (!gl) return null;
+
+  const vertex = `
+    attribute vec2 position;
+    varying vec2 uv;
+    void main() {
+      uv = position * .5 + .5;
+      gl_Position = vec4(position, 0., 1.);
+    }
+  `;
+  const fragment = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
+    varying vec2 uv;
+    uniform vec2 resolution;
+    uniform vec2 mouse;
+    uniform float time;
+    uniform float pulse;
+
+    void main() {
+      vec2 center = uv * 2. - 1.;
+      vec2 aspect = resolution / min(resolution.x, resolution.y);
+      vec2 p = center * aspect + (mouse - .5) * .12;
+      float d = -time * .5;
+      float a = 0.;
+      for (int i = 0; i < 8; i++) {
+        float n = float(i);
+        a += cos(n - d - a * p.x);
+        d += sin(p.y * n + a);
+      }
+      d += time * .5;
+      vec3 col = vec3(cos(p * vec2(d, a)) * .6 + .4, cos(a + d) * .5 + .5);
+      col = cos(col * cos(vec3(d, a, 2.5)) * .5 + .5) * vec3(.6235, .1294, .1294);
+
+      float edge = smoothstep(.30, 1.15, length(center * vec2(.92, .82)));
+      vec2 hot = (center - vec2(0., .08)) * aspect;
+      float light = exp(-dot(hot, hot) * 4.);
+      vec3 burgundy = mix(col * 1.12, vec3(.19, .019, .027), edge * .70);
+      burgundy += light * mix(vec3(.048, .009, .006), vec3(.13, .041, .024), pulse);
+      gl_FragColor = vec4(clamp(burgundy, 0., 1.), 1.);
+    }
+  `;
+
+  let resources = null;
+  let dirtySize = true;
+  let disposed = false;
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error('Sem recurso para o shader.');
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      gl.deleteShader(shader);
+      throw new Error('Não foi possível compilar o fundo.');
+    }
+    return shader;
+  }
+
+  function build() {
+    let vs, fs, program, buffer;
+    try {
+      vs = compile(gl.VERTEX_SHADER, vertex);
+      fs = compile(gl.FRAGMENT_SHADER, fragment);
+      program = gl.createProgram();
+      if (!program) throw new Error('Sem recurso para o programa.');
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Falha ao preparar o fundo.');
+
+      buffer = gl.createBuffer();
+      if (!buffer) throw new Error('Sem recurso para a geometria.');
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, 'position');
+      if (position < 0) throw new Error('Sem atributo de posição.');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      resources = {
+        program, buffer,
+        resolution: gl.getUniformLocation(program, 'resolution'),
+        mouse: gl.getUniformLocation(program, 'mouse'),
+        time: gl.getUniformLocation(program, 'time'),
+        pulse: gl.getUniformLocation(program, 'pulse')
+      };
+      dirtySize = true;
+    } catch {
+      if (buffer) gl.deleteBuffer(buffer);
+      if (program) gl.deleteProgram(program);
+      resources = null;
+    } finally {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+    }
+  }
+
+  function lost(event) {
+    event.preventDefault();
+    resources = null;
+    canvas.classList.remove('is-rendered');
+    onAvailabilityChange();
+  }
+
+  function restored() {
+    if (disposed) return;
+    build();
+    onAvailabilityChange();
+  }
+
+  function draw(seconds, x, y, pulse) {
+    if (!resources || disposed) return;
+    if (dirtySize) {
+      const width = Math.max(1, canvas.clientWidth);
+      const height = Math.max(1, canvas.clientHeight);
+      const budget = matchMedia('(pointer: coarse)').matches ? 720000 : 1350000;
+      const scale = Math.min(devicePixelRatio || 1, 1.25, Math.sqrt(budget / (width * height)));
+      canvas.width = Math.max(1, Math.floor(width * scale));
+      canvas.height = Math.max(1, Math.floor(height * scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(resources.resolution, canvas.width, canvas.height);
+      dirtySize = false;
+    }
+    gl.uniform1f(resources.time, seconds);
+    gl.uniform1f(resources.pulse, pulse);
+    gl.uniform2f(resources.mouse, x, y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    canvas.classList.add('is-rendered');
+  }
+
+  canvas.addEventListener('webglcontextlost', lost);
+  canvas.addEventListener('webglcontextrestored', restored);
+  build();
+  return {
+    get available() { return !!resources && !disposed; },
+    draw,
+    resize() { dirtySize = true; },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      canvas.removeEventListener('webglcontextlost', lost);
+      canvas.removeEventListener('webglcontextrestored', restored);
+      if (resources) {
+        gl.deleteBuffer(resources.buffer);
+        gl.deleteProgram(resources.program);
+        resources = null;
+      }
+      canvas.classList.remove('is-rendered');
+    }
+  };
+}
+
+const DURATION = 4200;
+const glide = 'cubic-bezier(.18, .75, .23, 1)';
+const gather = 'cubic-bezier(.55, .02, .30, 1)';
+const settle = 'cubic-bezier(.22, .70, .28, 1)';
+
+// The scene owns one clock. WAAPI interpolates the poses without a second timer.
+function buildSequence(scene) {
+  const tracks = [];
+  function track(element, cues) {
+    const frames = cues.map(([at, styles, easing = 'linear']) => ({
+      ...styles,
+      offset: at / DURATION,
+      easing
+    }));
+    const animation = element.animate(frames, {duration: DURATION, fill: 'both'});
+    tracks.push(animation);
+    animation.pause();
+    animation.currentTime = 0;
+  }
+
+  const card = ({x, y, z, rx, ry, rz, scale, opacity}) => ({
+    opacity,
+    transform: `translate(-50%, -50%) translate3d(${x}%, ${y}%, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${scale})`
+  });
+  const blade = (x, y, angle, scale, opacity) => ({
+    opacity,
+    transform: `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${scale})`
+  });
+  const energy = (scale, opacity) => ({
+    opacity,
+    transform: `translate(-50%, -50%) scale(${scale})`
+  });
+  const ring = (tilt, angle, scale, opacity) => ({
+    opacity,
+    transform: `rotateX(${tilt}deg) rotateZ(${angle}deg) scale(${scale})`
+  });
+
+  try {
+    [...scene.querySelectorAll('.icon')].forEach((tile, index) => {
+      const sx = index % 2 ? 1 : -1;
+      const sy = index < 2 ? -1 : 1;
+      const angle = [ -10, 9, 8, -9 ][index];
+      const delay = 50 + index * 82;
+      const origin = card({x:sx*161, y:sy*143, z:-128, rx:sy*30, ry:-sx*28, rz:angle*1.55, scale:.55, opacity:0});
+      const arrive = card({x:sx*117, y:sy*105, z:20, rx:sy*9, ry:-sx*12, rz:angle, scale:1, opacity:1});
+      const drift = card({x:sx*111-sy*9, y:sy*110+sx*8, z:8, rx:sy*6, ry:-sx*8, rz:angle*.65, scale:.96, opacity:1});
+      const release = card({x:sx*121-sy*10, y:sy*117+sx*10, z:-3, rx:sy*13, ry:sx*13, rz:angle+7, scale:.91, opacity:1});
+      const near = card({x:sx*29-sy*8, y:sy*36+sx*9, z:14, rx:-sy*17, ry:sx*24, rz:angle+23, scale:.50, opacity:.79});
+      const merged = card({x:sx*5, y:sy*7, z:-17, rx:0, ry:sx*34, rz:angle+32, scale:.13, opacity:0});
+      track(tile, [
+        [0, origin], [delay, origin, glide],
+        [870 + index * 62, arrive, settle],
+        [1570 + index * 26, drift, 'ease-in-out'],
+        [1960 + index * 28, release, gather],
+        [2530 + index * 27, near, 'ease-in'],
+        [2840 + index * 15, merged], [DURATION, merged]
+      ]);
+    });
+
+    const halo = scene.querySelector('.halo');
+    track(halo, [
+      [0, ring(73, -44, .65, 0), glide],
+      [1170, ring(65, -21, 1.01, .58), settle],
+      [2500, ring(58, 6, 1.12, .79), settle],
+      [DURATION, ring(67, 20, 1.1, .36)]
+    ]);
+
+    const flash = scene.querySelector('.flash');
+    track(flash, [
+      [0, energy(.35, 0)], [2330, energy(.35, 0), 'ease-out'],
+      [2690, energy(1.28, .49), settle],
+      [3340, energy(1.93, 0)], [DURATION, energy(1.93, 0)]
+    ]);
+
+    const mark = scene.querySelector('.mark');
+    track(mark, [
+      [0, {opacity:0, transform:'scale(.82) rotateY(-15deg)'}],
+      [2360, {opacity:0, transform:'scale(.82) rotateY(-15deg)'}, glide],
+      [3000, {opacity:1, transform:'scale(1.018) rotateY(2deg)'}, settle],
+      [3740, {opacity:1, transform:'scale(1) rotateY(0deg)'}],
+      [DURATION, {opacity:1, transform:'scale(1) rotateY(0deg)'}]
+    ]);
+
+    const partOrigins = [[-16, -8, -9], [0, 18, 5], [16, -7, 11]];
+    [...mark.querySelectorAll('.mark-part')].forEach((part, index) => {
+      const [x, y, angle] = partOrigins[index];
+      track(part, [
+        [0, blade(x, y, angle, .92, 0)],
+        [2450 + index * 85, blade(x, y, angle, .92, 0), glide],
+        [3050 + index * 60, blade(x * -.08, y * -.08, angle * -.07, 1, 1), settle],
+        [3680, blade(0, 0, 0, 1, 1)], [DURATION, blade(0, 0, 0, 1, 1)]
+      ]);
+    });
+
+    const sheen = mark.querySelector('.mark-sheen');
+    const band = sheen.querySelector('rect');
+    track(sheen, [
+      [0, {opacity:0}], [3020, {opacity:0}, 'ease-out'], [3330, {opacity:.55}, 'ease-in'],
+      [3860, {opacity:0}], [DURATION, {opacity:0}]
+    ]);
+    track(band, [
+      [0, {transform:'translateX(-112px)'}],
+      [3020, {transform:'translateX(-112px)'}, 'ease-in-out'],
+      [3860, {transform:'translateX(330px)'}],
+      [DURATION, {transform:'translateX(330px)'}]
+    ]);
+
+    const word = scene.querySelector('.word');
+    track(word, [
+      [0, {opacity:0, transform:'translate(-50%, 10px)'}],
+      [3030, {opacity:0, transform:'translate(-50%, 10px)'}, settle],
+      [3930, {opacity:1, transform:'translate(-50%, 0px)'}],
+      [DURATION, {opacity:1, transform:'translate(-50%, 0px)'}]
+    ]);
+  } catch (error) {
+    tracks.forEach(animation => animation.cancel());
+    throw error;
+  }
+
+  return {
+    seek(time) { tracks.forEach(animation => { animation.currentTime = time; }); },
+    dispose() { tracks.forEach(animation => animation.cancel()); }
+  };
+}
+
+function initScene(intro) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const button = intro.querySelector('.replay');
+  const pose = intro.querySelector('.pose');
+  const canvas = intro.querySelector('.liquid');
+  const supportsMotion = typeof Element.prototype.animate === 'function';
+  const events = new AbortController();
+  const {signal} = events;
+  let sequence = null;
+  let renderer = null;
+  let wasRendererAttempted = false;
+  let setupTimer = 0;
+  let frame = 0;
+  let previousStamp = null;
+  let lastPaint = null;
+  let played = 0;
+  let ambient = 0;
+  let inView = true;
+  let activePage = true;
+  let idlePhase = false;
+  let x = 0;
+  let y = 0;
+  let drawX = 0;
+  let drawY = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  function canMove() {
+    return activePage && inView && !document.hidden && !reduced.matches;
+  }
+
+  function updateControl() {
+    const label = sequence ? 'Pular abertura' : 'Rever abertura';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.hidden = reduced.matches || !supportsMotion;
+  }
+
+  function complete(reason) {
+    if (!sequence && idlePhase) return;
+    sequence?.dispose();
+    sequence = null;
+    idlePhase = true;
+    intro.dataset.phase = 'done';
+    updateControl();
+    intro.dispatchEvent(new CustomEvent('altiva:intro-end', {
+      bubbles: true,
+      detail: {reason}
+    }));
+  }
+
+  function play() {
+    if (reduced.matches || !supportsMotion) {
+      complete(reduced.matches ? 'reduced-motion' : 'unsupported');
+      return;
+    }
+    try {
+      sequence = buildSequence(intro);
+    } catch {
+      complete('fallback');
+      return;
+    }
+    idlePhase = false;
+    intro.dataset.phase = 'playing';
+    played = 0;
+    previousStamp = null;
+    updateControl();
+    schedule();
+  }
+
+  function needsFrame() {
+    return sequence || renderer?.available || x !== targetX || y !== targetY;
+  }
+
+  function schedule() {
+    if (!frame && canMove() && needsFrame()) frame = requestAnimationFrame(update);
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previousStamp = null;
+    lastPaint = null;
+  }
+
+  function dampToward(current, target, dt) {
+    const next = current + (target - current) * (1 - Math.exp(-dt * 5));
+    return Math.abs(next - target) < .001 ? target : next;
+  }
+
+  function update(stamp) {
+    frame = 0;
+    if (!canMove()) {
+      previousStamp = null;
+      return;
+    }
+    const elapsed = previousStamp === null ? 0 : Math.max(0, stamp - previousStamp);
+    const dt = Math.min(elapsed / 1000, .08);
+    previousStamp = stamp;
+    ambient += dt;
+    if (sequence) {
+      played = Math.min(DURATION, played + elapsed);
+      sequence.seek(played);
+      if (played >= DURATION) complete('completed');
+    }
+
+    x = dampToward(x, targetX, dt);
+    y = dampToward(y, targetY, dt);
+    if (x !== drawX || y !== drawY) {
+      pose.style.transform = `rotateX(${y * -3.5}deg) rotateY(${x * 4.5}deg)`;
+      drawX = x;
+      drawY = y;
+    }
+
+    if (renderer?.available && (lastPaint === null || stamp - lastPaint >= 1000 / 30 - 1)) {
+      const pulse = sequence ? Math.exp(-Math.pow((played - 2680) / 305, 2)) : 0;
+      try {
+        renderer.draw(ambient * .32, .5 + x * .375, .5 - y * .375, pulse);
+      } catch {
+        renderer.dispose();
+        renderer = null;
+      }
+      lastPaint = stamp;
+    }
+    if (!needsFrame()) pause();
+    schedule();
+  }
+
+  function syncVisibility() {
+    if (!canMove()) {
+      pause();
+      return;
+    }
+    if (!wasRendererAttempted && !setupTimer) {
+      // First paint uses the CSS background while the GPU program is prepared.
+      setupTimer = setTimeout(() => {
+        setupTimer = 0;
+        if (!canMove()) return;
+        wasRendererAttempted = true;
+        renderer = createLiquid(canvas, () => {
+          lastPaint = null;
+          schedule();
+        });
+        previousStamp = null;
+        schedule();
+      }, 90);
+    }
+    schedule();
+  }
+
+  intro.addEventListener('pointermove', event => {
+    if (!canMove() || event.pointerType === 'touch') return;
+    const {left, top, width, height} = intro.getBoundingClientRect();
+    targetX = Math.max(-1, Math.min(1, (event.clientX - left) * 2 / width - 1));
+    targetY = Math.max(-1, Math.min(1, (event.clientY - top) * 2 / height - 1));
+    schedule();
+  }, {passive: true, signal});
+  intro.addEventListener('pointerleave', () => {
+    targetX = targetY = 0;
+    schedule();
+  }, {passive: true, signal});
+
+  button.addEventListener('click', () => {
+    if (sequence) complete('skipped');
+    else play();
+  }, {signal});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sequence) complete('skipped');
+  }, {signal});
+  document.addEventListener('visibilitychange', syncVisibility, {signal});
+  reduced.addEventListener('change', () => {
+    x = y = drawX = drawY = targetX = targetY = 0;
+    pose.style.removeProperty('transform');
+    if (reduced.matches) complete('reduced-motion');
+    updateControl();
+    syncVisibility();
+  }, {signal});
+
+  function resize() {
+    renderer?.resize();
+    lastPaint = null;
+    schedule();
+  }
+  window.addEventListener('resize', resize, {signal});
+
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncVisibility();
+    })
+    : null;
+  observer?.observe(intro);
+
+  window.addEventListener('pagehide', event => {
+    activePage = false;
+    clearTimeout(setupTimer);
+    setupTimer = 0;
+    pause();
+    if (!event.persisted) {
+      events.abort();
+      observer?.disconnect();
+      sequence?.dispose();
+      renderer?.dispose();
+    }
+  }, {signal});
+  window.addEventListener('pageshow', () => {
+    activePage = true;
+    syncVisibility();
+  }, {signal});
+
+  play();
+  syncVisibility();
+}
+
+initScene(document.querySelector('.intro'));
+})();
+</script>
+</body>
+</html>

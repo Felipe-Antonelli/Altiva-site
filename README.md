@@ -79,6 +79,17 @@ Fica em `altiva-abertura/`:
 
 Quando a abertura termina, o `iniciar.js` dispara o evento `altiva:abertura-fim`, e o `script.js` usa esse evento para começar a entrada do topo. Quem usa "reduzir movimento" no sistema não vê a abertura.
 
+## Logo que acompanha a página
+
+A logo grande do topo é levada pelo `script.js` para um elemento fixo (`.flogo`). Ao rolar, ela viaja girando até o canto inferior direito e vira um selo que fica visível o site inteiro:
+
+- o anel em volta mostra quanto da página já foi lido
+- o selo fica vinho nas seções claras e escuro nas demais
+- as três peças do "A" se abrem quando o mouse passa por cima, quando a página é rolada rápido ou ao tocar nela no celular
+- clicar no selo volta ao topo
+
+O `.hero__logo` no HTML só marca o ponto de partida (tamanho e posição no topo).
+
 ## Formulário de contato
 
 O formulário não envia e-mail: ele monta uma mensagem com nome, empresa, segmento e desafio e abre o WhatsApp. O número fica na constante `WHATSAPP` no início de [`script.js`](script.js) (só dígitos, com DDI e DDD).

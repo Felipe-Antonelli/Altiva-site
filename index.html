@@ -42,11 +42,35 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
-      <img src="assets/altiva-mark.svg" alt="" class="hero__mark" aria-hidden="true" />
+      <div class="hero__logo" aria-hidden="true">
+        <div class="hero__logo-float">
+          <div class="hero__logo-tilt">
+            <div class="hero__logo-in">
+              <div class="hero__logo-glow"></div>
+              <svg class="hero__logo-svg" viewBox="70 80 220 212">
+                <defs>
+                  <linearGradient id="hl-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf3"/><stop offset=".53" stop-color="#e8e1ce"/><stop offset="1" stop-color="#bcae98"/></linearGradient>
+                  <linearGradient id="hl-lower" x1=".1" y1="1" x2=".9" y2="0"><stop stop-color="#fffbed"/><stop offset=".55" stop-color="#ded5c2"/><stop offset="1" stop-color="#a69b87"/></linearGradient>
+                  <linearGradient id="hl-right" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#fffdf5"/><stop offset=".52" stop-color="#f0eadb"/><stop offset="1" stop-color="#b7aa92"/></linearGradient>
+                  <path id="hl-p1" d="M143 102 C151 93 161 95 176 117 L128 226 C119 244 108 259 114 274 C106 272 91 261 85 252 C79 244 79 234 84 224 Z"/>
+                  <path id="hl-p2" d="M113 269 C112 257 117 245 126 235 L163 206 C173 197 183 196 192 203 L252 249 C245 253 225 255 214 257 L183 244 L142 276 C131 284 118 278 113 269 Z"/>
+                  <path id="hl-p3" d="M143 102 C150 94 158 91 175 91 L191 91 C205 91 214 98 219 110 L275 232 C282 248 277 256 266 264 L247 276 C238 282 229 281 220 274 L183 245 C193 236 198 232 209 228 C214 226 219 225 222 227 L177 119 C169 104 157 96 143 102 Z"/>
+                  <clipPath id="hl-clip"><use href="#hl-p1"/><use href="#hl-p2"/><use href="#hl-p3"/></clipPath>
+                  <linearGradient id="hl-sheen" x2="1" y2="0"><stop stop-color="#fff5d5" stop-opacity="0"/><stop offset=".52" stop-color="#fff5d5" stop-opacity=".8"/><stop offset="1" stop-color="#fff5d5" stop-opacity="0"/></linearGradient>
+                </defs>
+                <use class="piece piece--1" href="#hl-p1" fill="url(#hl-left)" stroke="#fff9e8" stroke-opacity=".6" stroke-width=".8"/>
+                <use class="piece piece--2" href="#hl-p2" fill="url(#hl-lower)" stroke="#fff9e8" stroke-opacity=".45" stroke-width=".8"/>
+                <use class="piece piece--3" href="#hl-p3" fill="url(#hl-right)" stroke="#fff9e8" stroke-opacity=".58" stroke-width=".8"/>
+                <g clip-path="url(#hl-clip)"><g transform="skewX(-19)"><rect class="hero__logo-sheen" x="90" y="75" width="62" height="216" fill="url(#hl-sheen)"/></g></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="container hero__content">
         <p class="eyebrow reveal"><span class="dot"></span> Gestão · Estratégia · Tecnologia</p>
         <h1 class="hero__title reveal">
-          Construindo empresas <em>mais fortes</em>, organizadas e preparadas para crescer.
+          Construindo empresas <span class="nw"><em>mais fortes</em>,</span> organizadas e preparadas para crescer.
         </h1>
         <div class="hero__bottom reveal">
           <p class="hero__lead">

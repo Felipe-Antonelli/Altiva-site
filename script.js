@@ -69,6 +69,52 @@ if (document.querySelector('.altiva-loader-final')) {
   requestAnimationFrame(startHero);
 }
 
+// Logo do topo: segue o mouse, abre as peças ao passar por cima e desce com a rolagem
+const hero = document.querySelector('.hero');
+const logo = document.querySelector('.hero__logo');
+const tilt = document.querySelector('.hero__logo-tilt');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+if (hero && logo && !calm.matches) {
+  let ticking = false;
+  const onHeroScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const p = Math.min(Math.max(window.scrollY / hero.offsetHeight, 0), 1);
+      logo.style.setProperty('--p', p.toFixed(4));
+      ticking = false;
+    });
+  };
+  onHeroScroll();
+  window.addEventListener('scroll', onHeroScroll, { passive: true });
+
+  hero.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch') return;
+    const r = logo.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const nx = Math.max(-1, Math.min(1, (ev.clientX - cx) / (window.innerWidth / 2)));
+    const ny = Math.max(-1, Math.min(1, (ev.clientY - cy) / (window.innerHeight / 2)));
+    tilt.style.setProperty('--ry', `${nx * 16}deg`);
+    tilt.style.setProperty('--rx', `${ny * -12}deg`);
+    const near = Math.hypot(ev.clientX - cx, ev.clientY - cy) < r.width * 0.55;
+    logo.classList.toggle('is-hover', near);
+  });
+  hero.addEventListener('pointerleave', () => {
+    tilt.style.setProperty('--ry', '0deg');
+    tilt.style.setProperty('--rx', '0deg');
+    logo.classList.remove('is-hover');
+  });
+  // no celular: tocar na logo abre as peças por um instante
+  hero.addEventListener('touchstart', (ev) => {
+    const t = ev.touches[0];
+    const r = logo.getBoundingClientRect();
+    if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) return;
+    logo.classList.add('is-hover');
+    setTimeout(() => logo.classList.remove('is-hover'), 900);
+  }, { passive: true });
+}
+
 // Animação de entrada das demais seções
 const items = document.querySelectorAll('.reveal:not(.hero .reveal)');
 if ('IntersectionObserver' in window) {

@@ -98,7 +98,9 @@ O formulário não envia e-mail: ele monta uma mensagem com nome, empresa, segme
 
 Hospedado na [Vercel](https://vercel.com) como site estático (projeto `altiva-site`).
 
-🔗 **Site no ar:** https://altiva-site-delta.vercel.app
+🔗 **Site no ar:** https://agencialtiva.com.br (o `www` redireciona para o domínio principal; o endereço da Vercel https://altiva-site-delta.vercel.app continua funcionando)
+
+Domínio registrado no Registro.br, com os servidores DNS da Vercel (`ns1.vercel-dns.com` e `ns2.vercel-dns.com`). O certificado HTTPS é renovado automaticamente pela Vercel.
 
 Código no GitHub: [Felipe-Antonelli/Altiva-site](https://github.com/Felipe-Antonelli/Altiva-site). Com o repositório ligado ao projeto na Vercel, cada push na `main` publica o site automaticamente.
 
@@ -106,6 +108,6 @@ Código no GitHub: [Felipe-Antonelli/Altiva-site](https://github.com/Felipe-Anto
 
 - [ ] **Logo vetorial oficial** (se o designer tiver o arquivo com as dobras da fita)
 - [ ] **Contatos extras:** e-mail, Instagram e LinkedIn no rodapé
-- [ ] **Domínio próprio** apontando para a Vercel
+- [x] **Domínio próprio** (agencialtiva.com.br) apontando para a Vercel
 - [x] **Repositório no GitHub**
 - [x] **Repositório ligado à Vercel** (publica a cada push na `main`)
